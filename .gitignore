@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+api/data/products.json
+api/data/images/
+.env*
