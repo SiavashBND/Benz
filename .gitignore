@@ -5,4 +5,5 @@ dist/
 next-env.d.ts
 api/data/products.json
 api/data/images/
+api/data/orders.json
 .env*

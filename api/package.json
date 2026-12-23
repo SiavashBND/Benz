@@ -6,6 +6,7 @@
     "dev": "tsc -p tsconfig.json && node --watch dist/main.js",
     "start": "node dist/main.js",
     "import": "tsc -p tsconfig.json && node dist/import.js",
+    "orders": "tsc -p tsconfig.json && node dist/orders-cli.js",
     "test": "tsc -p tsconfig.json && node --test dist/*.test.js"
   },
   "dependencies": {

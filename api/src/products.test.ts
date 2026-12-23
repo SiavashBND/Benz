@@ -4,7 +4,7 @@ import { parseCsv } from './csv';
 import { Product, search } from './products';
 
 const p = (id: string, name: string, code: string, category = 'ترمز'): Product => ({
-  id, name, code, category, price: 1, inStock: true, image: null, description: '',
+  id, name, code, category, chassis: id === '1' ? ['W124'] : [], price: 1, inStock: true, image: null, description: '',
 });
 const all = [p('1', 'لنت ترمز جلو', 'A 204-420'), p('2', 'فیلتر روغن', 'A 271-180', 'فیلتر')];
 
@@ -15,6 +15,10 @@ test('finds a part code with Persian digits and no separators', () => {
 test('matches Arabic letter forms and filters by category', () => {
   assert.equal(search(all, 'فيلتر').total, 1);
   assert.equal(search(all, '', 'ترمز').total, 1);
+});
+
+test('filters by chassis', () => {
+  assert.deepEqual(search(all, '', '', 1, 12, 'W124').items.map((x) => x.id), ['1']);
 });
 
 test('clamps the page number', () => {

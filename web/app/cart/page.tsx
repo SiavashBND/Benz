@@ -37,7 +37,13 @@ export default function Cart() {
         ))}
       </ul>
       <p className="big">جمع کل: {price(total)}</p>
-      {cart.some((l) => l.price === null) && <p className="muted">قیمت اقلام «تماس بگیرید» در جمع نیامده است.</p>}
+      {cart.some((l) => l.price === null) ? (
+        <p className="muted">برای اقلام «تماس بگیرید»، آن‌ها را از سبد بردارید و تلفنی سفارش دهید.</p>
+      ) : (
+        <Link href="/checkout" className="btn wide">
+          ادامه و پرداخت
+        </Link>
+      )}
     </section>
   );
 }

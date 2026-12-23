@@ -64,7 +64,10 @@ export function CartLink() {
   const count = useCart().reduce((s, l) => s + l.qty, 0);
   return (
     <Link href="/cart" className="cart-link">
-      سبد خرید <b>{fa(count)}</b>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 4h2l2.5 11h10L20 7H6M9 20h.1M17 20h.1" />
+      </svg>
+      <span>سبد خرید</span> <b>{fa(count)}</b>
     </Link>
   );
 }

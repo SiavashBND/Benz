@@ -14,6 +14,7 @@ const columns = {
   sale: ['sale price', 'قیمت فروش فوق العاده'],
   stock: ['in stock?', 'در انبار؟', 'stock'],
   images: ['images', 'تصاویر', 'image'],
+  tags: ['tags', 'برچسب ها', 'برچسب‌ها'],
   description: ['short description', 'توضیح کوتاه', 'description', 'توضیحات'],
   published: ['published', 'منتشر شده'],
 };
@@ -47,12 +48,19 @@ export function parseCsv(input: string): ImportedProduct[] {
       const code = get(r, 'code').trim();
       const stock = normalize(get(r, 'stock'));
       const rawId = get(r, 'id') || createHash('sha1').update(code + name).digest('hex').slice(0, 10);
+      // Chassis codes (W124, R129…) can appear in the name, categories or tags.
+      const found = `${name} ${get(r, 'category')} ${get(r, 'tags')}`.toUpperCase().match(/(?<![A-Z0-9])[WRSCV]\d{3}(?!\d)/g);
+      const category = get(r, 'category')
+        .split(',')
+        .map((c) => c.split('>').pop()!.trim())
+        .find((c) => c && !/^[WRSCV]\d{3}$/i.test(c));
       return {
         id: rawId.replace(/[^a-zA-Z0-9_-]/g, ''),
         code,
         name,
-        // First category only; "Parent > Child" keeps the child.
-        category: get(r, 'category').split(',')[0].split('>').pop()!.trim() || 'سایر',
+        // First category that is not a chassis code; "Parent > Child" keeps the child.
+        category: category || 'سایر',
+        chassis: [...new Set(found ?? [])],
         price: toNumber(get(r, 'sale')) ?? toNumber(get(r, 'price')),
         inStock: !['0', 'no', 'outofstock', 'ناموجود'].includes(stock),
         image: null,

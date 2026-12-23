@@ -21,6 +21,13 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
         <p>
           کد فنی: <code>{p.code || '—'}</code>
         </p>
+        <p className="tags">
+          {p.chassis?.map((c) => (
+            <Link key={c} href={`/?chassis=${c}`}>
+              {c}
+            </Link>
+          ))}
+        </p>
         <p className={p.inStock ? 'ok' : 'muted'}>{p.inStock ? 'موجود در انبار' : 'ناموجود'}</p>
         <p>{p.description}</p>
         <strong className="big">{price(p.price)}</strong>

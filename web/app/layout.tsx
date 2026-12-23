@@ -3,6 +3,8 @@ import './globals.css';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { CartLink } from '@/components/cart';
+import Logo from '@/components/Logo';
+import Menu from '@/components/Menu';
 
 export const metadata = { title: 'یدک‌استار | فروشگاه قطعات یدکی', description: 'جستجوی قطعه با نام یا کد فنی' };
 
@@ -13,8 +15,12 @@ export default function Layout({ children }: { children: ReactNode }) {
         <header>
           <div className="wrap bar">
             <Link href="/" className="logo">
-              یدک&zwnj;<span>استار</span>
+              <Logo />
+              <b>
+                یدک&zwnj;<span>استار</span>
+              </b>
             </Link>
+            <Menu />
             <CartLink />
           </div>
         </header>
