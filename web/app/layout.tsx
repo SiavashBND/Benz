@@ -25,7 +25,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </div>
         </header>
         <main className="wrap">{children}</main>
-        <footer className="wrap">یدک‌استار · فروشگاه قطعات یدکی</footer>
+        <footer className="wrap">یدک‌استار · قطعات یدکی بنز و BMW</footer>
       </body>
     </html>
   );

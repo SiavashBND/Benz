@@ -29,7 +29,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           ))}
         </p>
         <p className={p.inStock ? 'ok' : 'muted'}>{p.inStock ? 'موجود در انبار' : 'ناموجود'}</p>
-        <p>{p.description}</p>
+        <p className="desc">{p.description}</p>
         <strong className="big">{price(p.price)}</strong>
         <AddButton item={{ id: p.id, name: p.name, code: p.code, price: p.price }} disabled={!p.inStock} />
       </div>

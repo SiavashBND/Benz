@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export interface Product {
@@ -32,12 +32,13 @@ export function normalize(s: string): string {
 
 const compact = (s: string) => normalize(s).replace(/[\s\-._/]/g, '');
 
-export function search(all: Product[], q = '', category = '', page = 1, size = 12, chassis = '') {
+export function search(all: Product[], q = '', category = '', page = 1, size = 12, chassis = '', brandCodes?: string[]) {
   const words = normalize(q).split(/\s+/).filter(Boolean);
   const code = compact(q);
   const found = all.filter((p) => {
     if (category && p.category !== category) return false;
     if (chassis && !p.chassis?.includes(chassis)) return false;
+    if (brandCodes && !p.chassis?.some((c) => brandCodes.includes(c))) return false;
     if (!words.length) return true;
     const text = normalize(`${p.name} ${p.category}`);
     return words.every((w) => text.includes(w)) || (!!code && compact(p.code).includes(code));
@@ -65,4 +66,12 @@ export function loadProducts(): Product[] {
     cache = { file, mtime, items: JSON.parse(readFileSync(file, 'utf8')) };
   }
   return cache.items;
+}
+
+/** Edits go to products.json, which then replaces the bundled sample. */
+export function saveProducts(items: Product[]) {
+  const file = join(DATA_DIR, 'products.json');
+  writeFileSync(`${file}.tmp`, JSON.stringify(items, null, 2));
+  renameSync(`${file}.tmp`, file);
+  cache = null;
 }

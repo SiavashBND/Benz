@@ -5,7 +5,7 @@ import ProductImage from '@/components/ProductImage';
 import { api, Category, Chassis, Product } from '@/lib/api';
 import { fa, price } from '@/lib/format';
 
-type Params = { q?: string; category?: string; chassis?: string; page?: string };
+type Params = { q?: string; brand?: string; category?: string; chassis?: string; page?: string };
 
 const href = (params: Params) => {
   const query = new URLSearchParams(Object.entries(params).filter(([, v]) => v) as [string, string][]);
@@ -13,10 +13,10 @@ const href = (params: Params) => {
 };
 
 export default async function Home({ searchParams }: { searchParams: Promise<Params> }) {
-  const { q = '', category = '', chassis = '', page = '1' } = await searchParams;
+  const { q = '', brand = '', category = '', chassis = '', page = '1' } = await searchParams;
   const [list, categories, models] = await Promise.all([
     api<{ items: Product[]; total: number; page: number; pages: number }>(
-      `/products?${new URLSearchParams({ q, category, chassis, page })}`,
+      `/products?${new URLSearchParams({ q, brand, category, chassis, page })}`,
     ),
     api<Category[]>('/categories'),
     api<Chassis[]>('/chassis'),
@@ -29,19 +29,28 @@ export default async function Home({ searchParams }: { searchParams: Promise<Par
         <form action="/#products" className="search">
           <input name="q" defaultValue={q} key={q} placeholder="کد قطعه یا نام آن، مثلاً: فیلتر روغن" />
           {category && <input type="hidden" name="category" value={category} />}
+          {brand && <input type="hidden" name="brand" value={brand} />}
           {chassis && <input type="hidden" name="chassis" value={chassis} />}
           <button className="btn">جستجو</button>
         </form>
       </section>
 
+      <nav className="brands">
+        {[['', 'همه'], ['benz', 'بنز'], ['bmw', 'BMW']].map(([key, label]) => (
+          <Link key={key} href={href({ q, category, brand: key })} className={brand === key ? 'on' : ''}>
+            {label}
+          </Link>
+        ))}
+      </nav>
+
       <h2 className="title">انتخاب اتاق و مدل</h2>
       <nav className="models">
-        <Link href={href({ q, category })} className={chassis ? '' : 'on'}>
+        <Link href={href({ q, brand, category })} className={chassis ? '' : 'on'}>
           <b>همه</b>
           <small>همهٔ اتاق‌ها</small>
         </Link>
-        {models!.map((m) => (
-          <Link key={m.code} href={href({ q, category, chassis: m.code })} className={chassis === m.code ? 'on' : ''}>
+        {models!.filter((m) => !brand || m.brand === brand).map((m) => (
+          <Link key={m.code} href={href({ q, brand, category, chassis: m.code })} className={chassis === m.code ? 'on' : ''}>
             <b>{m.code}</b>
             <small>{m.model}</small>
             <small>{m.years}</small>
@@ -54,7 +63,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Par
         {categories!.map((c) => (
           <Link
             key={c.name}
-            href={href({ q, chassis, category: category === c.name ? '' : c.name })}
+            href={href({ q, brand, chassis, category: category === c.name ? '' : c.name })}
             className={category === c.name ? 'on' : ''}
           >
             <Icon d={c.icon} />
@@ -66,7 +75,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Par
       <p className="muted" id="products">
         {fa(list!.total)} محصول{chassis && ` برای ${chassis}`}
         {category && ` در ${category}`}
-        {(q || category || chassis) && (
+        {(q || brand || category || chassis) && (
           <Link href="/" className="clear">
             حذف فیلترها ✕
           </Link>
@@ -94,7 +103,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Par
       {list!.pages > 1 && (
         <nav className="pager">
           {Array.from({ length: list!.pages }, (_, i) => String(i + 1)).map((n) => (
-            <Link key={n} href={href({ q, category, chassis, page: n })} className={Number(n) === list!.page ? 'on' : ''}>
+            <Link key={n} href={href({ q, brand, category, chassis, page: n })} className={Number(n) === list!.page ? 'on' : ''}>
               {fa(Number(n))}
             </Link>
           ))}

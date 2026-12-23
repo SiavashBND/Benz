@@ -29,4 +29,5 @@ export interface Chassis {
   code: string;
   model: string;
   years: string;
+  brand: 'benz' | 'bmw';
 }

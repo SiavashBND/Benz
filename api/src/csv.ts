@@ -49,11 +49,11 @@ export function parseCsv(input: string): ImportedProduct[] {
       const stock = normalize(get(r, 'stock'));
       const rawId = get(r, 'id') || createHash('sha1').update(code + name).digest('hex').slice(0, 10);
       // Chassis codes (W124, R129…) can appear in the name, categories or tags.
-      const found = `${name} ${get(r, 'category')} ${get(r, 'tags')}`.toUpperCase().match(/(?<![A-Z0-9])[WRSCV]\d{3}(?!\d)/g);
+      const found = `${name} ${get(r, 'category')} ${get(r, 'tags')}`.toUpperCase().match(/(?<![A-Z0-9])(?:[WRSCV]\d{3}|[EFG]\d{2})(?!\d)/g);
       const category = get(r, 'category')
         .split(',')
         .map((c) => c.split('>').pop()!.trim())
-        .find((c) => c && !/^[WRSCV]\d{3}$/i.test(c));
+        .find((c) => c && !/^([WRSCV]\d{3}|[EFG]\d{2})$/i.test(c));
       return {
         id: rawId.replace(/[^a-zA-Z0-9_-]/g, ''),
         code,

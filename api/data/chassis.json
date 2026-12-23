@@ -2,101 +2,211 @@
  {
   "code": "W123",
   "model": "کلاس E",
-  "years": "۱۹۷۶–۱۹۸۶"
+  "years": "۱۹۷۶–۱۹۸۶",
+  "brand": "benz"
  },
  {
   "code": "W124",
   "model": "کلاس E",
-  "years": "۱۹۸۴–۱۹۹۷"
+  "years": "۱۹۸۴–۱۹۹۷",
+  "brand": "benz"
  },
  {
   "code": "W210",
   "model": "کلاس E",
-  "years": "۱۹۹۵–۲۰۰۲"
+  "years": "۱۹۹۵–۲۰۰۲",
+  "brand": "benz"
  },
  {
   "code": "W211",
   "model": "کلاس E",
-  "years": "۲۰۰۲–۲۰۰۹"
+  "years": "۲۰۰۲–۲۰۰۹",
+  "brand": "benz"
  },
  {
   "code": "W212",
   "model": "کلاس E",
-  "years": "۲۰۰۹–۲۰۱۶"
+  "years": "۲۰۰۹–۲۰۱۶",
+  "brand": "benz"
  },
  {
   "code": "W213",
   "model": "کلاس E",
-  "years": "۲۰۱۶–۲۰۲۳"
+  "years": "۲۰۱۶–۲۰۲۳",
+  "brand": "benz"
  },
  {
   "code": "W201",
   "model": "۱۹۰ / کلاس C",
-  "years": "۱۹۸۲–۱۹۹۳"
+  "years": "۱۹۸۲–۱۹۹۳",
+  "brand": "benz"
  },
  {
   "code": "W202",
   "model": "کلاس C",
-  "years": "۱۹۹۳–۲۰۰۰"
+  "years": "۱۹۹۳–۲۰۰۰",
+  "brand": "benz"
  },
  {
   "code": "W203",
   "model": "کلاس C",
-  "years": "۲۰۰۰–۲۰۰۷"
+  "years": "۲۰۰۰–۲۰۰۷",
+  "brand": "benz"
  },
  {
   "code": "W204",
   "model": "کلاس C",
-  "years": "۲۰۰۷–۲۰۱۴"
+  "years": "۲۰۰۷–۲۰۱۴",
+  "brand": "benz"
  },
  {
   "code": "W205",
   "model": "کلاس C",
-  "years": "۲۰۱۴–۲۰۲۱"
+  "years": "۲۰۱۴–۲۰۲۱",
+  "brand": "benz"
  },
  {
   "code": "W126",
   "model": "کلاس S",
-  "years": "۱۹۷۹–۱۹۹۱"
+  "years": "۱۹۷۹–۱۹۹۱",
+  "brand": "benz"
  },
  {
   "code": "W140",
   "model": "کلاس S",
-  "years": "۱۹۹۱–۱۹۹۸"
+  "years": "۱۹۹۱–۱۹۹۸",
+  "brand": "benz"
  },
  {
   "code": "W220",
   "model": "کلاس S",
-  "years": "۱۹۹۸–۲۰۰۵"
+  "years": "۱۹۹۸–۲۰۰۵",
+  "brand": "benz"
  },
  {
   "code": "W221",
   "model": "کلاس S",
-  "years": "۲۰۰۵–۲۰۱۳"
+  "years": "۲۰۰۵–۲۰۱۳",
+  "brand": "benz"
  },
  {
   "code": "W222",
   "model": "کلاس S",
-  "years": "۲۰۱۳–۲۰۲۰"
+  "years": "۲۰۱۳–۲۰۲۰",
+  "brand": "benz"
  },
  {
   "code": "R129",
   "model": "کلاس SL",
-  "years": "۱۹۸۹–۲۰۰۱"
+  "years": "۱۹۸۹–۲۰۰۱",
+  "brand": "benz"
  },
  {
   "code": "W163",
   "model": "کلاس ML",
-  "years": "۱۹۹۷–۲۰۰۵"
+  "years": "۱۹۹۷–۲۰۰۵",
+  "brand": "benz"
  },
  {
   "code": "W164",
   "model": "کلاس ML",
-  "years": "۲۰۰۵–۲۰۱۱"
+  "years": "۲۰۰۵–۲۰۱۱",
+  "brand": "benz"
  },
  {
   "code": "W463",
   "model": "کلاس G",
-  "years": "۱۹۹۰–۲۰۱۸"
+  "years": "۱۹۹۰–۲۰۱۸",
+  "brand": "benz"
+ },
+ {
+  "code": "E30",
+  "model": "سری ۳",
+  "years": "۱۹۸۲–۱۹۹۴",
+  "brand": "bmw"
+ },
+ {
+  "code": "E36",
+  "model": "سری ۳",
+  "years": "۱۹۹۰–۲۰۰۰",
+  "brand": "bmw"
+ },
+ {
+  "code": "E46",
+  "model": "سری ۳",
+  "years": "۱۹۹۷–۲۰۰۶",
+  "brand": "bmw"
+ },
+ {
+  "code": "E90",
+  "model": "سری ۳",
+  "years": "۲۰۰۵–۲۰۱۲",
+  "brand": "bmw"
+ },
+ {
+  "code": "F30",
+  "model": "سری ۳",
+  "years": "۲۰۱۲–۲۰۱۹",
+  "brand": "bmw"
+ },
+ {
+  "code": "G20",
+  "model": "سری ۳",
+  "years": "۲۰۱۹–۲۰۲۵",
+  "brand": "bmw"
+ },
+ {
+  "code": "E34",
+  "model": "سری ۵",
+  "years": "۱۹۸۸–۱۹۹۶",
+  "brand": "bmw"
+ },
+ {
+  "code": "E39",
+  "model": "سری ۵",
+  "years": "۱۹۹۵–۲۰۰۴",
+  "brand": "bmw"
+ },
+ {
+  "code": "E60",
+  "model": "سری ۵",
+  "years": "۲۰۰۳–۲۰۱۰",
+  "brand": "bmw"
+ },
+ {
+  "code": "F10",
+  "model": "سری ۵",
+  "years": "۲۰۱۰–۲۰۱۷",
+  "brand": "bmw"
+ },
+ {
+  "code": "G30",
+  "model": "سری ۵",
+  "years": "۲۰۱۷–۲۰۲۳",
+  "brand": "bmw"
+ },
+ {
+  "code": "E38",
+  "model": "سری ۷",
+  "years": "۱۹۹۴–۲۰۰۱",
+  "brand": "bmw"
+ },
+ {
+  "code": "E65",
+  "model": "سری ۷",
+  "years": "۲۰۰۱–۲۰۰۸",
+  "brand": "bmw"
+ },
+ {
+  "code": "E53",
+  "model": "X5",
+  "years": "۱۹۹۹–۲۰۰۶",
+  "brand": "bmw"
+ },
+ {
+  "code": "E70",
+  "model": "X5",
+  "years": "۲۰۰۶–۲۰۱۳",
+  "brand": "bmw"
  }
 ]
